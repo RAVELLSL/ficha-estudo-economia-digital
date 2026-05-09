@@ -1,0 +1,1804 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ficha de Estudo – Nova Economia Digital e Criptomoedas</title>
+<style>
+
+    :root {
+      --bg: #eef3f9;
+      --surface: #ffffff;
+      --surface-soft: #f7fbff;
+      --surface-cream: #fffdf8;
+      --ink: #172033;
+      --muted: #62708a;
+      --line: #dce4f0;
+      --accent: #1f6feb;
+      --accent-2: #7c3aed;
+      --accent-3: #16a34a;
+      --amber: #f59e0b;
+      --danger: #dc2626;
+      --dark: #0f172a;
+      --blue-soft: #eef4ff;
+      --green-soft: #e9f8ef;
+      --amber-soft: #fff7e7;
+      --red-soft: #fff1f1;
+      --violet-soft: #f5f3ff;
+      --shadow: 0 14px 34px rgba(15, 23, 42, 0.12);
+      --radius: 16px;
+      --topbar-h: 70px;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      height: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif;
+      line-height: 1.62;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(31, 111, 235, 0.14), transparent 28%),
+        radial-gradient(circle at 100% 0%, rgba(124, 58, 237, 0.12), transparent 26%),
+        linear-gradient(180deg, #f8fbff 0%, var(--bg) 100%);
+      overflow: hidden;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .topbar {
+      height: var(--topbar-h);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      max-width: 1360px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      font-family: "Merriweather", Georgia, serif;
+      font-weight: 900;
+      color: var(--accent);
+      letter-spacing: 0.01em;
+      font-size: 1.02rem;
+      white-space: nowrap;
+    }
+
+    .nav {
+      display: none;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .nav a {
+      text-decoration: none;
+      color: #26354f;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 7px 11px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .book-app {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 14px 18px 18px;
+      height: calc(100dvh - var(--topbar-h));
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr);
+      gap: 16px;
+    }
+
+    .sidebar {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 14px;
+      overflow: auto;
+    }
+
+    .sidebar h2 {
+      font-family: "Merriweather", Georgia, serif;
+      font-size: 1.02rem;
+      margin: 0 0 8px;
+      color: #142033;
+    }
+
+    .sidebar p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .sidebar-nav {
+      display: grid;
+      gap: 8px;
+    }
+
+    .sidebar-nav a {
+      text-decoration: none;
+      color: #253047;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      border-radius: 12px;
+      padding: 9px 11px;
+      font-size: 0.91rem;
+      font-weight: 700;
+      transition: 0.2s ease;
+    }
+
+    .sidebar-nav a:hover,
+    .sidebar-nav a.active {
+      border-color: rgba(31, 111, 235, 0.36);
+      color: var(--accent);
+      transform: translateX(2px);
+      background: #fff;
+      text-decoration: none;
+    }
+
+    .viewer {
+      min-width: 0;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+      gap: 12px;
+    }
+
+    .viewer-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(110deg, #0f172a, #1e3a8a 52%, #4c1d95);
+      color: #eff6ff;
+      border: 1px solid rgba(219, 234, 254, 0.25);
+      border-radius: 999px;
+      padding: 8px 10px;
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.28);
+    }
+
+    .viewer-status {
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+
+    .viewer-preference {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: #eff6ff;
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+
+    .viewer-preference select {
+      appearance: none;
+      border: 1px solid rgba(219, 234, 254, 0.38);
+      background: rgba(255, 255, 255, 0.1);
+      color: #eff6ff;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .viewer-preference select option {
+      color: #172033;
+      background: #ffffff;
+    }
+
+    .viewer-toolbar button {
+      appearance: none;
+      border: 1px solid rgba(219, 234, 254, 0.36);
+      background: rgba(255, 255, 255, 0.08);
+      color: #eff6ff;
+      border-radius: 999px;
+      padding: 8px 12px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .viewer-toolbar button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .viewer-stage {
+      position: relative;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.72);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .book {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .page {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 0;
+      overflow: hidden;
+      transition: opacity 0.28s ease;
+    }
+
+    .page.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .page-content {
+      width: 100%;
+      padding: clamp(18px, 2.2vw, 34px);
+      transform-origin: top left;
+      will-change: transform;
+    }
+
+    .viewer-stage.mode-reading .page.active {
+      overflow: auto;
+    }
+
+    .viewer-stage.mode-reading .page.active::-webkit-scrollbar {
+      width: 10px;
+    }
+
+    .viewer-stage.mode-reading .page.active::-webkit-scrollbar-thumb {
+      background: rgba(31, 111, 235, 0.42);
+      border-radius: 999px;
+      border: 2px solid rgba(248, 251, 255, 0.92);
+    }
+
+    .viewer-stage.mode-reading .page.active::-webkit-scrollbar-track {
+      background: rgba(226, 232, 240, 0.72);
+      border-radius: 999px;
+    }
+
+    .viewer-stage.mode-fit .page.active {
+      overflow: hidden;
+    }
+
+    .page-content.tight-mode {
+      font-size: 0.92em;
+    }
+
+    .page-content.tight-mode h2 {
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+    }
+
+    .page-content.tight-mode h3 {
+      margin-top: 12px;
+    }
+
+    .page-content.tight-mode p,
+    .page-content.tight-mode li {
+      margin-bottom: 6px;
+    }
+
+    .page-content.tight-mode .card,
+    .page-content.tight-mode .note,
+    .page-content.tight-mode .alert,
+    .page-content.tight-mode .danger,
+    .page-content.tight-mode .success,
+    .page-content.tight-mode .exercise,
+    .page-content.tight-mode .figure,
+    .page-content.tight-mode .step,
+    .page-content.tight-mode .block {
+      padding: 10px;
+    }
+
+    .scale-note {
+      position: absolute;
+      right: 12px;
+      bottom: 10px;
+      background: rgba(15, 23, 42, 0.76);
+      color: #fff;
+      border-radius: 999px;
+      padding: 4px 8px;
+      font-size: 0.74rem;
+      z-index: 20;
+      display: none;
+    }
+
+    .viewer-stage.is-scaled .scale-note {
+      display: inline-flex;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-family: "Merriweather", Georgia, serif;
+      margin: 0 0 10px;
+      line-height: 1.18;
+      color: #111827;
+      text-wrap: balance;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 4.2rem);
+      letter-spacing: -0.045em;
+    }
+
+    h2 {
+      font-size: clamp(1.28rem, 2.4vw, 1.9rem);
+      border-bottom: 2px solid var(--line);
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+
+    h3 {
+      font-size: clamp(1.05rem, 1.9vw, 1.28rem);
+      margin-top: 16px;
+    }
+
+    h4 {
+      font-size: 1rem;
+    }
+
+    p {
+      margin: 0 0 10px;
+      color: #27344c;
+    }
+
+    ul,
+    ol {
+      margin: 0 0 10px;
+      padding-left: 1.15rem;
+    }
+
+    li {
+      margin-bottom: 5px;
+    }
+
+    .lead,
+    .subtitle {
+      font-size: 1.05rem;
+      color: #42516a;
+      max-width: 880px;
+    }
+
+    .mini,
+    .caption,
+    figcaption,
+    .print-note {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .cover {
+      color: #fff;
+      background:
+        radial-gradient(circle at 20% 14%, rgba(255,255,255,0.16), transparent 20rem),
+        radial-gradient(circle at 90% 20%, rgba(255,255,255,0.12), transparent 22rem),
+        linear-gradient(135deg, #0f172a 0%, #1e3a8a 48%, #4c1d95 100%);
+    }
+
+    .cover .page-content {
+      min-height: 100%;
+      display: grid;
+      grid-template-columns: 1.14fr 0.86fr;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .cover h1,
+    .cover h2,
+    .cover h3,
+    .cover h4,
+    .cover p {
+      color: #fff;
+    }
+
+    .cover .subtitle,
+    .cover .lead {
+      color: #dbeafe;
+    }
+
+    .cover .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #eff6ff;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .cover-card {
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 18px;
+      padding: 16px;
+      backdrop-filter: blur(10px);
+    }
+
+    .cover-list {
+      margin: 12px 0 0;
+      padding: 0;
+      list-style: none;
+      color: #eef2ff;
+      font-size: 0.95rem;
+    }
+
+    .cover-list li {
+      padding: 8px 0;
+      display: flex;
+      gap: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .cover-list li:last-child {
+      border-bottom: 0;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+      color: #dbeafe;
+      font-size: 0.92rem;
+    }
+
+    .meta span {
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.08);
+      border-radius: 999px;
+      padding: 5px 9px;
+    }
+
+    .coin-orbit {
+      width: min(360px, 100%);
+      aspect-ratio: 1 / 1;
+      margin: auto;
+      position: relative;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at center, rgba(255,255,255,0.20), transparent 38%, rgba(255,255,255,0.10) 39%, transparent 40%),
+        conic-gradient(from 0deg, rgba(255,255,255,0.18), transparent, rgba(255,255,255,0.20), transparent);
+      border: 1px solid rgba(255,255,255,0.20);
+    }
+
+    .coin {
+      position: absolute;
+      width: 94px;
+      height: 94px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1.8rem;
+      color: #0f172a;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.25), inset 0 -8px 16px rgba(0,0,0,0.1);
+      background: linear-gradient(135deg, #fde68a, #f59e0b);
+      border: 5px solid rgba(255,255,255,0.34);
+    }
+
+    .coin.btc { top: 6%; left: 50%; transform: translateX(-50%); }
+    .coin.eth { bottom: 10%; left: 7%; background: linear-gradient(135deg, #e0e7ff, #818cf8); font-size: 1.12rem; }
+    .coin.usd { bottom: 8%; right: 8%; background: linear-gradient(135deg, #dcfce7, #22c55e); font-size: 1.12rem; }
+
+    .node {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 0 10px rgba(255,255,255,0.1);
+    }
+
+    .node.n1 { top: 28%; left: 14%; }
+    .node.n2 { top: 35%; right: 9%; }
+    .node.n3 { bottom: 38%; left: 45%; }
+    .node.n4 { top: 60%; right: 24%; }
+
+    .toc,
+    .grid,
+    .comparison,
+    .diagram-chain,
+    .flow {
+      display: grid;
+      gap: 10px;
+    }
+
+    .toc {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      counter-reset: toc;
+    }
+
+    .toc a {
+      counter-increment: toc;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: flex-start;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 12px;
+      padding: 10px;
+    }
+
+    .toc a::before {
+      content: counter(toc, decimal-leading-zero);
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.74rem;
+      font-weight: 800;
+      flex: 0 0 auto;
+    }
+
+    .toc a span {
+      flex: 1 1 auto;
+      color: #253047;
+      font-weight: 700;
+    }
+
+    .toc a b {
+      color: var(--accent);
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+
+    .grid.two,
+    .comparison {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid.three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .grid.four {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .flow {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .diagram-chain {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .card,
+    .figure,
+    .block,
+    .step,
+    .phone-ui,
+    .desktop-ui,
+    .exchange-ui,
+    .wallet-ui {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 13px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.045);
+    }
+
+    .card h3:first-child,
+    .card h4:first-child {
+      margin-top: 0;
+    }
+
+    .card.soft {
+      background: var(--surface-soft);
+    }
+
+    .kpi {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: inline-grid;
+      place-items: center;
+      background: linear-gradient(135deg, #eff6ff, #dbeafe);
+      color: var(--accent);
+      font-weight: 900;
+      font-size: 1.08rem;
+      margin-bottom: 7px;
+    }
+
+    .kpi .icon {
+      width: 48px;
+      height: 48px;
+      margin-bottom: 0;
+    }
+
+    .icon.green { background: linear-gradient(135deg, #ecfdf5, #bbf7d0); color: #047857; }
+    .icon.orange { background: linear-gradient(135deg, #fff7ed, #fed7aa); color: #c2410c; }
+    .icon.red { background: linear-gradient(135deg, #fef2f2, #fecaca); color: #b91c1c; }
+
+    .note,
+    .alert,
+    .danger,
+    .success,
+    .exercise {
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      border: 1px solid;
+    }
+
+    .note { background: var(--blue-soft); border-color: #bfdbfe; color: #1e3a8a; }
+    .alert { background: var(--amber-soft); border-color: #fde2a8; color: #78350f; }
+    .danger { background: var(--red-soft); border-color: #fecaca; color: #7f1d1d; }
+    .success { background: var(--green-soft); border-color: #bbf7d0; color: #064e3b; }
+    .exercise { background: var(--violet-soft); border-color: #ddd6fe; color: #3b0764; }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #3730a3;
+      font-weight: 800;
+      margin: 0 5px 6px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff;
+      margin: 12px 0;
+      font-size: 0.91rem;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 8px 9px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    th {
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 0.84rem;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .code,
+    .prompt {
+      font-family: var(--mono);
+      border-radius: 14px;
+      padding: 12px;
+      margin: 12px 0;
+      overflow: auto;
+      font-size: 0.9rem;
+    }
+
+    .code {
+      background: #0f172a;
+      color: #e2e8f0;
+    }
+
+    .prompt {
+      border-left: 5px solid var(--accent);
+      background: #f8fafc;
+      color: #334155;
+    }
+
+    .figure {
+      background: linear-gradient(180deg, #ffffff, #f8fbff);
+      margin: 14px 0;
+    }
+
+    .diagram-chain .block {
+      position: relative;
+      min-height: 120px;
+      border-color: #bfdbfe;
+      background: #eff6ff;
+      box-shadow: none;
+    }
+
+    .diagram-chain .block::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: -29px;
+      width: 28px;
+      height: 4px;
+      background: #93c5fd;
+    }
+
+    .diagram-chain .block:last-child::after {
+      display: none;
+    }
+
+    .block .hash {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      background: #dbeafe;
+      padding: 6px;
+      border-radius: 10px;
+      display: block;
+      color: #1e3a8a;
+      word-break: break-all;
+    }
+
+    .flow .step {
+      position: relative;
+      min-height: 122px;
+      box-shadow: none;
+    }
+
+    .flow .step::before {
+      display: none;
+    }
+
+    .flow .step b {
+      display: inline-grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #dbeafe;
+      color: #1d4ed8;
+      margin-bottom: 7px;
+    }
+
+    .phone-ui,
+    .desktop-ui,
+    .exchange-ui,
+    .wallet-ui {
+      border-radius: 22px;
+      border-color: #cbd5e1;
+      background: #0f172a;
+      padding: 12px;
+      max-width: 460px;
+      margin: 12px auto;
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.15);
+    }
+
+    .screen {
+      border-radius: 16px;
+      background: #f8fafc;
+      overflow: hidden;
+      min-height: 300px;
+    }
+
+    .bar {
+      background: #e2e8f0;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 14px;
+      color: #334155;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #94a3b8;
+    }
+
+    .ui-body {
+      padding: 14px;
+    }
+
+    .balance {
+      background: linear-gradient(135deg, #1e3a8a, #7c3aed);
+      color: #fff;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .balance small {
+      display: block;
+      color: #dbeafe;
+    }
+
+    .balance strong {
+      font-size: 1.6rem;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .row:last-child {
+      border-bottom: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 0;
+      border-radius: 12px;
+      padding: 9px 11px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.9rem;
+    }
+
+    .btn.secondary { background: #e2e8f0; color: #1f2937; }
+    .btn.green { background: #16a34a; }
+
+    .timeline {
+      position: relative;
+      margin: 18px 0;
+      padding-left: 26px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: #bfdbfe;
+      border-radius: 999px;
+    }
+
+    .timeitem {
+      position: relative;
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+
+    .timeitem::before {
+      content: "";
+      position: absolute;
+      left: -25px;
+      top: 20px;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 5px #dbeafe;
+    }
+
+    .references-page {
+      background: #0f172a;
+      color: #cbd5e1;
+    }
+
+    .references-page h2,
+    .references-page h3,
+    .references-page h4 {
+      color: #ffffff;
+    }
+
+    .references-page p,
+    .references-page li {
+      color: #cbd5e1;
+    }
+
+    .references-page a {
+      color: #93c5fd;
+    }
+
+    .sources {
+      columns: 2;
+      column-gap: 32px;
+      font-size: 0.88rem;
+      overflow-wrap: anywhere;
+    }
+
+    .sources li {
+      break-inside: avoid;
+      margin-bottom: 8px;
+    }
+
+    @media (max-width: 1180px) {
+      .grid.four,
+      .flow {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .diagram-chain {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .diagram-chain .block::after {
+        display: none;
+      }
+    }
+
+    @media (max-width: 1080px) {
+      body {
+        overflow: auto;
+      }
+
+      .nav {
+        display: flex;
+      }
+
+      .book-app {
+        height: auto;
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        display: none;
+      }
+
+      .viewer-stage {
+        min-height: 75vh;
+      }
+
+      .toc,
+      .grid.two,
+      .grid.three,
+      .grid.four,
+      .comparison,
+      .diagram-chain,
+      .flow,
+      .cover .page-content {
+        grid-template-columns: 1fr;
+      }
+
+      .page {
+        position: relative;
+        inset: auto;
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        margin-bottom: 14px;
+      }
+
+      .page-content {
+        transform: none !important;
+        width: auto !important;
+      }
+
+      .viewer-toolbar {
+        display: none;
+      }
+
+      .viewer-preference {
+        display: none;
+      }
+
+      .scale-note {
+        display: none !important;
+      }
+
+      table {
+        display: block;
+        overflow-x: auto;
+        white-space: normal;
+      }
+
+      .sources {
+        columns: 1;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar-inner {
+        padding: 0 12px;
+      }
+
+      .brand {
+        font-size: 0.92rem;
+      }
+
+      .book-app {
+        padding: 10px 12px 14px;
+      }
+
+      .page-content {
+        padding: 16px;
+      }
+
+      .coin {
+        width: 78px;
+        height: 78px;
+        font-size: 1.45rem;
+      }
+
+      .screen {
+        min-height: 260px;
+      }
+    }
+
+    @media print {
+      body {
+        overflow: visible;
+        background: #fff;
+      }
+
+      .topbar,
+      .sidebar,
+      .viewer-toolbar,
+      .scale-note {
+        display: none;
+      }
+
+      .book-app,
+      .viewer,
+      .viewer-stage,
+      .book {
+        display: block;
+        height: auto;
+        overflow: visible;
+        box-shadow: none;
+        border: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .page {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        border: none;
+        box-shadow: none;
+        page-break-after: always;
+      }
+
+      .page-content {
+        transform: none !important;
+        width: auto !important;
+        padding: 20px;
+      }
+
+      .cover {
+        min-height: 100vh;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+    }
+
+  
+
+    /* Complementos visuais da ficha de estudo */
+    .study-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #eef4ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+    }
+
+    .study-goals,
+    .revision-box,
+    .key-points,
+    .answer-box,
+    .case-box,
+    .mind-map,
+    .checkpoint {
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      padding: 13px;
+      margin: 12px 0;
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.045);
+    }
+
+    .study-goals {
+      background: linear-gradient(180deg, #ffffff, #eef4ff);
+      border-color: #bfdbfe;
+    }
+
+    .revision-box {
+      background: #fffdf8;
+      border-color: #fde2a8;
+    }
+
+    .key-points {
+      background: #f5f3ff;
+      border-color: #ddd6fe;
+    }
+
+    .answer-box {
+      background: linear-gradient(180deg, #ffffff, #f8fafc);
+    }
+
+    .answer-lines {
+      min-height: 78px;
+      border-radius: 12px;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 27px,
+        rgba(100, 116, 139, 0.28) 28px
+      );
+      margin-top: 8px;
+    }
+
+    .short-lines {
+      min-height: 46px;
+    }
+
+    .study-table th:first-child,
+    .study-table td:first-child {
+      width: 112px;
+      font-weight: 800;
+      color: #1e3a8a;
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .concept-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .concept-strip span {
+      border: 1px solid #c7d2fe;
+      background: #eef2ff;
+      color: #3730a3;
+      border-radius: 999px;
+      padding: 5px 9px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .truefalse li,
+    .numbered-tasks li {
+      padding: 6px 0;
+    }
+
+    .study-visual {
+      width: 100%;
+      max-width: 900px;
+      display: block;
+      margin: 10px auto;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.045);
+    }
+
+    .svg-title { font: 800 18px Arial, sans-serif; fill: #172033; }
+    .svg-small { font: 700 12px Arial, sans-serif; fill: #42516a; }
+    .svg-label { font: 800 13px Arial, sans-serif; fill: #172033; }
+    .svg-line { stroke: #1f6feb; stroke-width: 3; fill: none; stroke-linecap: round; }
+    .svg-node { fill: #1f6feb; }
+    .svg-card { fill: #f8fbff; stroke: #dbeafe; stroke-width: 1.5; }
+
+    .rubric {
+      display: grid;
+      grid-template-columns: 1.3fr repeat(3, 0.7fr);
+      gap: 0;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 12px 0;
+      background: #fff;
+      font-size: 0.9rem;
+    }
+
+    .rubric div {
+      padding: 8px 9px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .rubric div:nth-child(4n) { border-right: 0; }
+    .rubric div:nth-last-child(-n+4) { border-bottom: 0; }
+    .rubric .head { background: #f8fafc; font-weight: 900; color: #0f172a; }
+
+    @media (max-width: 1080px) {
+      .mini-grid,
+      .rubric {
+        grid-template-columns: 1fr;
+      }
+      .rubric div,
+      .rubric div:nth-child(4n),
+      .rubric div:nth-last-child(-n+4) {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+    }
+</style>
+</head>
+<body>
+<header class="topbar">
+<div class="topbar-inner">
+<div class="brand">Ficha de Estudo • Nova Economia Digital e Criptomoedas</div>
+<nav aria-label="Navegação da ficha de estudo" class="nav"><a href="#sumario">Sumário</a><a href="#unidade1">Economia digital</a><a href="#unidade3">Blockchain</a><a href="#unidade6">Carteiras</a><a href="#unidade9">Segurança</a><a href="#laboratorio">Laboratório</a><a href="#glossario">Glossário</a></nav>
+</div>
+</header>
+<main class="book-app">
+<aside aria-label="Sumário lateral" class="sidebar">
+<h2>Roteiro da ficha</h2>
+<p>Selecione um tópico, atividade ou revisão para exibir no painel de estudo.</p>
+<nav class="sidebar-nav" id="sidebarNav"><a href="#capa">Capa</a><a href="#orientacoes">Como usar a ficha</a><a href="#sumario">Sumário</a><a href="#unidade1">1. Nova economia digital</a><a href="#unidade2">2. Dinheiro digital</a><a href="#unidade3">3. Blockchain</a><a href="#unidade4">4. Criptomoedas e tokens</a><a href="#unidade5">5. Plataformas</a><a href="#unidade6">6. Carteiras e chaves</a><a href="#unidade7">7. Exchange</a><a href="#unidade8">8. Autocustódia</a><a href="#unidade9">9. Segurança e golpes</a><a href="#unidade10">10. Web3 e cotidiano</a><a href="#unidade11">11. Regulação e organização</a><a href="#laboratorio">Laboratório guiado</a><a href="#exercicios">Exercícios finais</a><a href="#glossario">Glossário</a><a href="#metodologia">Plano de estudo</a><a href="#referencias">Fontes e referências</a></nav>
+</aside>
+<section aria-label="Área de exibição da ficha de estudo" class="viewer">
+<div class="viewer-toolbar">
+<button id="prevPage" type="button">◀ Anterior</button>
+<div class="viewer-status" id="viewerStatus">Unidade 1 de 1</div>
+<label class="viewer-preference" for="scalePreference">
+          Exibição:
+          <select id="scalePreference">
+<option selected="" value="reading">Modo leitura</option>
+<option value="fit">Modo reduzido</option>
+</select>
+</label>
+<button id="nextPage" type="button">Próximo ▶</button>
+</div>
+<div class="viewer-stage" id="viewerStage">
+<div class="scale-note" id="scaleNote">Ajuste automático para caber na tela</div>
+<div class="book" id="bookPages">
+<section class="page cover" id="capa">
+<div>
+<div class="pill">Ficha de estudo • alfabetização digital e financeira</div>
+<h1>Nova Economia Digital e Criptomoedas</h1>
+<p class="subtitle">Material amplo e detalhado para estudar economia digital, dinheiro digital, blockchain, criptoativos, stablecoins, carteiras, exchanges, segurança, golpes, Web3 e organização básica de registros.</p>
+<div class="meta">
+<span>Conteúdo para iniciantes</span>
+<span>Com revisão orientada</span>
+<span>Com exercícios e autoavaliação</span>
+</div>
+<div class="cover-card" style="margin-top:30px">
+<strong>Como esta ficha está organizada</strong>
+<ul class="cover-list">
+<li>✓ Cada unidade começa com objetivos de aprendizagem.</li>
+<li>✓ Os conceitos aparecem em linguagem simples, com comparação e exemplos.</li>
+<li>✓ Há quadros de atenção para riscos, golpes e erros comuns.</li>
+<li>✓ As atividades foram pensadas para consulta, aula, revisão e impressão.</li>
+</ul>
+</div>
+</div>
+<div aria-label="Ilustração de criptoativos, blockchain e economia digital" class="coin-orbit">
+<div class="coin btc">₿</div>
+<div class="coin eth">ETH</div>
+<div class="coin usd">USDC</div>
+<div class="node n1"></div><div class="node n2"></div><div class="node n3"></div><div class="node n4"></div>
+</div>
+</section>
+<section class="page" id="orientacoes">
+<span class="study-badge">Orientações</span>
+<h2>Como usar esta ficha de estudo</h2>
+<p class="lead">Esta ficha transforma a apostila original em um roteiro de aprendizagem. O objetivo não é decorar nomes de moedas ou plataformas, mas compreender o funcionamento geral da economia digital e saber agir com prudência em ambientes financeiros digitais.</p>
+<div class="study-goals">
+<h3>Objetivos gerais</h3>
+<ul>
+<li>Reconhecer a diferença entre economia digital, dinheiro digital, criptoativos, blockchain e Web3.</li>
+<li>Identificar os principais tipos de plataformas, carteiras e ativos digitais.</li>
+<li>Compreender os riscos de volatilidade, perda de acesso, erro de rede, phishing e golpe financeiro.</li>
+<li>Aprender procedimentos básicos de verificação antes de usar exchanges, carteiras e serviços cripto.</li>
+<li>Desenvolver postura crítica diante de promessas de lucro, influência digital e propaganda financeira.</li>
+</ul>
+</div>
+<div class="grid two">
+<div class="card">
+<h3>Roteiro recomendado</h3>
+<ol>
+<li>Leia a unidade.</li>
+<li>Marque os termos desconhecidos.</li>
+<li>Preencha o quadro “resumo do aluno”.</li>
+<li>Resolva a atividade prática.</li>
+<li>Volte ao glossário e revise os conceitos.</li>
+</ol>
+</div>
+<div class="card">
+<h3>Regra de segurança do curso</h3>
+<p>Este material tem finalidade educacional. Ele não recomenda compra, venda ou investimento em criptomoedas. Em criptoeconomia, aprender primeiro é parte da proteção do usuário.</p>
+<div class="danger"><strong>Atenção:</strong> não coloque dinheiro em plataformas, tokens ou promessas de rendimento apenas porque viu em vídeo, grupo de mensagem, anúncio ou conversa privada.</div>
+</div>
+</div>
+<div class="answer-box"><strong>Meu objetivo pessoal de estudo:</strong><div class="answer-lines short-lines"></div></div>
+</section>
+<section class="page" id="sumario">
+<span class="study-badge">Mapa da ficha</span>
+<h2>Sumário de estudo</h2>
+<p class="lead">Use o sumário como sequência de aula ou como roteiro de revisão. As unidades seguem uma progressão: primeiro a economia digital, depois dinheiro digital, blockchain, ativos, plataformas, segurança e uso responsável.</p>
+<nav class="toc">
+<a href="#unidade1"><span>1. Nova economia digital</span><b>conceitos</b></a>
+<a href="#unidade2"><span>2. Do dinheiro físico ao dinheiro digital</span><b>comparação</b></a>
+<a href="#unidade3"><span>3. Blockchain em linguagem simples</span><b>base técnica</b></a>
+<a href="#unidade4"><span>4. Criptomoedas, tokens e stablecoins</span><b>ativos</b></a>
+<a href="#unidade5"><span>5. Plataformas e dispositivos</span><b>mercado</b></a>
+<a href="#unidade6"><span>6. Carteiras digitais e chaves</span><b>custódia</b></a>
+<a href="#unidade7"><span>7. Primeiros passos em exchange</span><b>procedimento</b></a>
+<a href="#unidade8"><span>8. Uso básico de carteira de autocustódia</span><b>prática</b></a>
+<a href="#unidade9"><span>9. Segurança digital e golpes comuns</span><b>proteção</b></a>
+<a href="#unidade10"><span>10. Cripto no cotidiano e Web3</span><b>aplicações</b></a>
+<a href="#unidade11"><span>11. Regulação, impostos e cuidados no Brasil</span><b>organização</b></a>
+<a href="#laboratorio"><span>12. Laboratório, exercícios e glossário</span><b>revisão</b></a>
+</nav>
+</section>
+<section class="page" id="unidade1">
+<span class="study-badge">Unidade 1</span>
+<h2>Nova economia digital</h2>
+<p class="lead">A nova economia digital é o conjunto de atividades econômicas mediadas por internet, aplicativos, plataformas, dados, automação, computação em nuvem, inteligência artificial, pagamentos digitais e ativos digitais.</p>
+<div class="study-goals"><h3>Ao final desta unidade, o aluno deverá ser capaz de</h3><ul><li>Explicar o que significa economia digital.</li><li>Reconhecer exemplos presentes no cotidiano.</li><li>Diferenciar economia digital de criptoeconomia.</li><li>Identificar por que dados, plataformas e pagamentos digitais se tornaram centrais.</li></ul></div>
+<svg aria-label="Mapa visual da economia digital" class="study-visual" role="img" viewbox="0 0 900 260">
+<defs><marker id="arrowBlue" markerheight="10" markerwidth="10" orient="auto" refx="8" refy="3"><path d="M0,0 L8,3 L0,6 Z" fill="#1f6feb"></path></marker></defs>
+<rect class="svg-card" height="68" rx="16" width="160" x="25" y="38"></rect><text class="svg-label" text-anchor="middle" x="105" y="67">Comércio online</text><text class="svg-small" text-anchor="middle" x="105" y="87">lojas, cursos, apps</text>
+<rect class="svg-card" height="68" rx="16" width="160" x="25" y="154"></rect><text class="svg-label" text-anchor="middle" x="105" y="183">Pagamentos digitais</text><text class="svg-small" text-anchor="middle" x="105" y="203">Pix, cartão, carteiras</text>
+<circle cx="450" cy="130" fill="#eef4ff" r="74" stroke="#bfdbfe" stroke-width="3"></circle><text class="svg-title" text-anchor="middle" x="450" y="122">Economia</text><text class="svg-title" text-anchor="middle" x="450" y="146">Digital</text>
+<rect class="svg-card" height="68" rx="16" width="160" x="715" y="38"></rect><text class="svg-label" text-anchor="middle" x="795" y="67">Dados e nuvem</text><text class="svg-small" text-anchor="middle" x="795" y="87">arquivos e sistemas</text>
+<rect class="svg-card" height="68" rx="16" width="160" x="715" y="154"></rect><text class="svg-label" text-anchor="middle" x="795" y="183">Ativos digitais</text><text class="svg-small" text-anchor="middle" x="795" y="203">tokens e criptos</text>
+<line class="svg-line" marker-end="url(#arrowBlue)" x1="185" x2="370" y1="72" y2="112"></line><line class="svg-line" marker-end="url(#arrowBlue)" x1="185" x2="370" y1="188" y2="148"></line><line class="svg-line" marker-end="url(#arrowBlue)" x1="530" x2="715" y1="112" y2="72"></line><line class="svg-line" marker-end="url(#arrowBlue)" x1="530" x2="715" y1="148" y2="188"></line>
+</svg>
+<h3>Conceitos-chave</h3>
+<div class="concept-strip"><span>plataformas digitais</span><span>dados</span><span>pagamentos online</span><span>nuvem</span><span>ativos digitais</span><span>automação</span></div>
+<p>A economia digital aparece quando uma atividade econômica passa a depender de infraestrutura digital para funcionar. Um pagamento por aplicativo, uma aula vendida online, um arquivo armazenado em nuvem, uma assinatura de streaming e uma compra feita por marketplace são exemplos simples. A criptoeconomia é uma parte desse cenário: ela usa tecnologias como blockchain, carteiras digitais, tokens e redes descentralizadas para registrar e transferir valor.</p>
+<div class="revision-box"><strong>Resumo para revisão:</strong> economia digital é mais ampla que criptomoedas. Criptoativos são apenas uma das formas de valor e propriedade que surgem dentro da transformação digital.</div>
+<table class="study-table"><thead><tr><th>Termo</th><th>Significado para o iniciante</th><th>Exemplo cotidiano</th></tr></thead><tbody><tr><td>Plataforma</td><td>Ambiente digital que conecta usuários, serviços e transações.</td><td>Aplicativo de banco, loja online, streaming.</td></tr><tr><td>Dados</td><td>Informações que ajudam sistemas a registrar ações e personalizar serviços.</td><td>Histórico de compra, localização, preferências.</td></tr><tr><td>Ativo digital</td><td>Bem, registro ou valor representado digitalmente.</td><td>Criptomoeda, token, NFT, saldo digital.</td></tr></tbody></table>
+<div class="answer-box"><strong>Resumo do aluno:</strong> explique, com suas palavras, como a economia digital aparece na sua rotina.<div class="answer-lines"></div></div>
+</section>
+<section class="page" id="unidade2">
+<span class="study-badge">Unidade 2</span>
+<h2>Do dinheiro físico ao dinheiro digital</h2>
+<p class="lead">A digitalização do dinheiro não começou com criptomoedas. Antes delas, já existiam saldo bancário digital, cartões, transferências eletrônicas, aplicativos de pagamento e carteiras digitais.</p>
+<div class="study-goals"><h3>Objetivos da unidade</h3><ul><li>Comparar dinheiro físico, dinheiro bancário, dinheiro eletrônico, moeda digital de banco central e criptomoeda.</li><li>Entender que “digital” não significa automaticamente “cripto”.</li><li>Reconhecer o papel das instituições financeiras e das redes blockchain.</li></ul></div>
+<table><thead><tr><th>Tipo</th><th>Quem emite ou registra</th><th>Como entender</th><th>Principal cuidado</th></tr></thead><tbody><tr><td>Dinheiro físico</td><td>Estado</td><td>Cédulas e moedas reconhecidas legalmente.</td><td>Perda, roubo e falsificação.</td></tr><tr><td>Saldo bancário</td><td>Banco ou instituição financeira</td><td>Valor registrado em conta.</td><td>Senha, golpes bancários e acesso indevido.</td></tr><tr><td>Dinheiro eletrônico</td><td>Instituição de pagamento</td><td>Saldo usado em aplicativo ou carteira digital.</td><td>Conta falsa, celular roubado e phishing.</td></tr><tr><td>Moeda digital de banco central</td><td>Banco Central</td><td>Representação digital da moeda oficial.</td><td>Entender regras e disponibilidade.</td></tr><tr><td>Criptomoeda</td><td>Rede blockchain ou protocolo</td><td>Ativo digital com preço de mercado variável.</td><td>Volatilidade, golpe, erro de envio e custódia.</td></tr></tbody></table>
+<div class="flow"><div class="step"><b>1</b><h4>Escambo</h4><p>Troca direta.</p></div><div class="step"><b>2</b><h4>Moeda física</h4><p>Dinheiro material.</p></div><div class="step"><b>3</b><h4>Banco</h4><p>Saldo registrado.</p></div><div class="step"><b>4</b><h4>Aplicativos</h4><p>Uso digital cotidiano.</p></div><div class="step"><b>5</b><h4>Tokenização</h4><p>Ativos representados em redes digitais.</p></div></div>
+<div class="alert"><strong>Erro comum:</strong> achar que Pix, cartão virtual, Drex, Bitcoin e stablecoin são a mesma coisa. Todos podem ser digitais, mas têm emissão, regras, riscos e finalidades diferentes.</div>
+<div class="answer-box"><strong>Atividade:</strong> escolha dois tipos de dinheiro da tabela e explique a diferença entre eles.<div class="answer-lines"></div></div>
+</section>
+<section class="page" id="unidade3">
+<span class="study-badge">Unidade 3</span>
+<h2>Blockchain em linguagem simples</h2>
+<p class="lead">Blockchain é uma tecnologia de registro. Ela organiza informações em blocos conectados, formando um histórico que tende a ser difícil de alterar sem deixar evidências.</p>
+<div class="study-goals"><h3>Objetivos da unidade</h3><ul><li>Compreender a ideia de blocos encadeados.</li><li>Entender os conceitos de hash, nó, validação e consenso.</li><li>Perceber por que a blockchain é usada em criptoativos.</li><li>Diferenciar registro público de identidade pessoal.</li></ul></div>
+<div class="diagram-chain"><div class="block"><strong>Bloco 1</strong><p>Registros iniciais</p><span class="hash">hash: A93F...21</span></div><div class="block"><strong>Bloco 2</strong><p>Novos registros + referência ao anterior</p><span class="hash">hash: B81C...44</span></div><div class="block"><strong>Bloco 3</strong><p>Continuação do histórico</p><span class="hash">hash: C72D...90</span></div><div class="block"><strong>Bloco 4</strong><p>Registro atualizado</p><span class="hash">hash: D14A...09</span></div></div>
+<p>Uma forma simples de imaginar a blockchain é pensar em um livro de registros compartilhado. Cada página nova depende da página anterior. Se alguém tenta alterar uma página antiga, a sequência deixa de bater. Em redes públicas, muitos participantes podem verificar se o histórico está coerente.</p>
+<table><thead><tr><th>Termo</th><th>Definição simples</th><th>Pergunta de revisão</th></tr></thead><tbody><tr><td>Bloco</td><td>Conjunto de transações ou registros.</td><td>O que fica registrado em um bloco?</td></tr><tr><td>Hash</td><td>Código que funciona como impressão digital dos dados.</td><td>Por que alterar dados muda o hash?</td></tr><tr><td>Nó</td><td>Computador ou servidor participante da rede.</td><td>Qual a função dos nós?</td></tr><tr><td>Consenso</td><td>Forma como a rede concorda sobre o estado correto dos registros.</td><td>Por que a rede precisa concordar?</td></tr></tbody></table>
+<div class="key-points"><strong>Ponto-chave:</strong> blockchain não é sinônimo de Bitcoin. Bitcoin usa blockchain; outras redes também usam estruturas semelhantes para tokens, contratos inteligentes, registros e aplicações Web3.</div>
+<div class="answer-box"><strong>Explique como se estivesse ensinando a outra pessoa:</strong> o que é blockchain?<div class="answer-lines"></div></div>
+</section>
+<section class="page" id="unidade4">
+<span class="study-badge">Unidade 4</span>
+<h2>Criptomoedas, tokens e stablecoins</h2>
+<p class="lead">Criptomoeda é um ativo digital usado em uma rede criptográfica. Token é uma representação digital de valor, acesso, direito, utilidade ou registro criada sobre uma infraestrutura tecnológica.</p>
+<div class="study-goals"><h3>Objetivos da unidade</h3><ul><li>Diferenciar criptomoeda, token, stablecoin e NFT.</li><li>Compreender que preço, utilidade e segurança são coisas diferentes.</li><li>Reconhecer que stablecoin não significa risco zero.</li></ul></div>
+<div class="grid two"><div class="card"><h3>Bitcoin</h3><p>É a criptomoeda mais conhecida. Serve como referência para estudar escassez digital, rede pública, mineração, autocustódia e transferência de valor sem autoridade central única.</p><span class="tag">BTC</span><span class="tag">rede própria</span><span class="tag">volatilidade</span></div><div class="card"><h3>Ether e Ethereum</h3><p>Ether é o ativo nativo da rede Ethereum. A Ethereum é conhecida por contratos inteligentes, tokens, aplicativos descentralizados e projetos Web3.</p><span class="tag">ETH</span><span class="tag">contratos inteligentes</span><span class="tag">tokens</span></div></div>
+<table><thead><tr><th>Categoria</th><th>Explicação</th><th>Risco que o aluno deve observar</th></tr></thead><tbody><tr><td>Criptomoeda</td><td>Ativo digital nativo ou usado em rede blockchain.</td><td>Variação de preço, custódia, liquidez, golpe.</td></tr><tr><td>Token de utilidade</td><td>Dá acesso a função, serviço ou comunidade.</td><td>Projeto sem utilidade real ou abandonado.</td></tr><tr><td>Stablecoin</td><td>Busca acompanhar o valor de outro ativo, como o dólar.</td><td>Risco de emissor, reserva, bloqueio e regulação.</td></tr><tr><td>NFT</td><td>Token único associado a item, certificado ou registro.</td><td>Baixa liquidez, especulação, falsificação de coleção.</td></tr><tr><td>Token de ativo real</td><td>Representa digitalmente um ativo ou direito do mundo real.</td><td>Base legal, emissor, lastro e regras de negociação.</td></tr></tbody></table>
+<div class="alert"><strong>Critério de estudo:</strong> antes de acreditar em um ativo, pergunte: quem criou, qual o objetivo, onde é negociado, qual a liquidez, quais riscos existem, quem se beneficia e quais informações públicas comprovam o funcionamento?</div>
+<div class="answer-box"><strong>Atividade de classificação:</strong> escolha três exemplos de ativos digitais e classifique como criptomoeda, token, stablecoin ou NFT. Justifique.<div class="answer-lines"></div></div>
+</section>
+<section class="page" id="unidade5">
+<span class="study-badge">Unidade 5</span>
+<h2>Plataformas e dispositivos disponíveis</h2>
+<p class="lead">Para estudar criptoeconomia com segurança, o aluno precisa diferenciar plataforma custodial, carteira de autocustódia, exchange, banco ou fintech com cripto, carteira física e aplicativo Web3.</p>
+<div class="comparison"><div class="card"><h3>Custodial</h3><p>A plataforma guarda os ativos em nome do usuário. O acesso costuma ocorrer com login, senha e verificação de identidade. É mais simples para iniciantes, mas exige confiança na empresa, em seus controles e em suas regras.</p></div><div class="card"><h3>Autocustódia</h3><p>O usuário controla as chaves. Isso aumenta a autonomia, mas também aumenta a responsabilidade. Se a frase de recuperação for perdida ou roubada, a perda pode ser definitiva.</p></div></div>
+<div class="grid three"><div class="card"><h4>Exchanges globais</h4><p>Corretoras com compra, venda, conversão e saque de ativos.</p><span class="tag">Binance</span><span class="tag">Coinbase</span><span class="tag">Kraken</span></div><div class="card"><h4>Exchanges brasileiras</h4><p>Serviços voltados ao mercado nacional, com operações em reais.</p><span class="tag">Mercado Bitcoin</span><span class="tag">Foxbit</span><span class="tag">Coinext</span></div><div class="card"><h4>Fintechs e bancos</h4><p>Aplicativos financeiros que oferecem compra simplificada de alguns criptoativos.</p><span class="tag">Nubank</span><span class="tag">Mercado Pago</span></div><div class="card"><h4>Carteiras móveis</h4><p>Aplicativos para receber, enviar e gerenciar ativos.</p><span class="tag">Trust Wallet</span><span class="tag">MetaMask</span></div><div class="card"><h4>Carteiras físicas</h4><p>Dispositivos que protegem chaves fora do celular ou computador comum.</p><span class="tag">Ledger</span><span class="tag">Trezor</span></div><div class="card"><h4>dApps e Web3</h4><p>Aplicações conectadas a carteiras e contratos inteligentes.</p><span class="tag">DeFi</span><span class="tag">NFTs</span><span class="tag">DAOs</span></div></div>
+<div class="note"><strong>Regra de escolha:</strong> para estudar, priorize plataformas conhecidas, canais oficiais, autenticação forte, taxas transparentes, suporte identificável, histórico público e comunicação clara.</div>
+<div class="answer-box"><strong>Comparação:</strong> liste duas vantagens e dois riscos de usar uma plataforma custodial.<div class="answer-lines"></div></div>
+</section>
+<section class="page" id="unidade6">
+<span class="study-badge">Unidade 6</span>
+<h2>Carteiras digitais e chaves</h2>
+<p class="lead">Uma carteira de criptomoedas não guarda moedas como uma carteira física. Ela gerencia chaves que autorizam movimentações de ativos registrados em uma rede blockchain.</p>
+<div class="grid two"><div class="wallet-ui"><div class="screen"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span> Carteira simulada</div><div class="ui-body"><div class="balance"><small>Saldo estimado</small><strong>R$ 0,00</strong><br/><span class="mini" style="color:#dbeafe">Modo estudo</span></div><div class="row"><span>Endereço público</span><code>0xA4...9F</code></div><div class="row"><span>Receber</span><button class="btn secondary">QR Code</button></div><div class="row"><span>Enviar</span><button class="btn">Confirmar</button></div><div class="row"><span>Rede</span><strong>Ethereum</strong></div></div></div></div><div class="card"><h3>Três conceitos que não podem ser confundidos</h3><p><strong>Endereço público:</strong> informação usada para receber ativos.</p><p><strong>Chave privada:</strong> dado sensível que permite movimentar ativos.</p><p><strong>Frase de recuperação:</strong> conjunto de palavras que recupera a carteira. Quem tem a frase pode controlar os ativos.</p><div class="danger"><strong>Nunca compartilhe a frase de recuperação.</strong> Nenhum suporte verdadeiro precisa dela para resolver problema.</div></div></div>
+<table><thead><tr><th>Característica</th><th>Carteira custodial</th><th>Carteira de autocustódia</th></tr></thead><tbody><tr><td>Quem guarda as chaves?</td><td>A plataforma.</td><td>O usuário.</td></tr><tr><td>Recuperação de acesso</td><td>Geralmente por e-mail, documento ou suporte.</td><td>Por frase de recuperação.</td></tr><tr><td>Facilidade</td><td>Maior para iniciantes.</td><td>Exige mais estudo.</td></tr><tr><td>Risco principal</td><td>Falha, bloqueio ou golpe envolvendo plataforma.</td><td>Perda da frase, malware, phishing ou erro de envio.</td></tr></tbody></table>
+<div class="answer-box"><strong>Atividade:</strong> explique a diferença entre endereço público e frase de recuperação.<div class="answer-lines"></div></div>
+</section>
+<section class="page" id="unidade7">
+<span class="study-badge">Unidade 7</span>
+<h2>Primeiros passos em uma exchange</h2>
+<p class="lead">Exchange é uma plataforma para comprar, vender, converter, enviar ou receber criptoativos. O procedimento varia entre empresas, mas algumas etapas de segurança são comuns.</p>
+<div class="exchange-ui"><div class="screen"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span> Exchange simulada</div><div class="ui-body"><div class="balance"><small>Conta de estudo</small><strong>R$ 100,00</strong></div><div class="grid two"><button class="btn green">Depositar</button><button class="btn secondary">Comprar</button><button class="btn secondary">Vender</button><button class="btn secondary">Sacar</button></div><div class="row"><span>BTC</span><strong>Volátil</strong></div><div class="row"><span>ETH</span><strong>Rede Ethereum</strong></div><div class="row"><span>USDC</span><strong>Stablecoin</strong></div></div></div></div>
+<div class="timeline"><div class="timeitem"><strong>1. Acesso oficial.</strong><br/>Use site oficial ou loja oficial de aplicativos. Evite links de mensagem, anúncios suspeitos e páginas copiadas.</div><div class="timeitem"><strong>2. Cadastro e verificação.</strong><br/>Muitas plataformas exigem confirmação de identidade. Isso faz parte de práticas de segurança e prevenção de ilícitos.</div><div class="timeitem"><strong>3. Autenticação em duas etapas.</strong><br/>Ative aplicativo autenticador, passkey ou método forte disponível. Não dependa apenas de senha simples.</div><div class="timeitem"><strong>4. Estudo da interface.</strong><br/>Localize saldo, histórico, taxas, saque, depósito, suporte e configurações antes de movimentar valor.</div><div class="timeitem"><strong>5. Simulação ou valor simbólico.</strong><br/>O iniciante deve treinar com calma, sem pressa e sem comprometer dinheiro necessário.</div><div class="timeitem"><strong>6. Conferência final.</strong><br/>Antes de enviar cripto, revise ativo, rede, endereço, valor e taxa.</div></div>
+<div class="alert"><strong>Erro comum:</strong> escolher a rede errada ao sacar ou transferir. A transação pode não chegar corretamente e pode ser irreversível.</div>
+<div class="answer-box"><strong>Checklist pessoal antes de usar uma exchange:</strong><div class="answer-lines"></div></div>
+</section>
+<section class="page" id="unidade8">
+<span class="study-badge">Unidade 8</span>
+<h2>Uso básico de carteira de autocustódia</h2>
+<p class="lead">Carteiras de autocustódia dão mais controle ao usuário, mas também exigem mais responsabilidade. A primeira regra é proteger a frase de recuperação e instalar aplicativos apenas de fontes oficiais.</p>
+<div class="grid three"><div class="card"><h4>Antes de instalar</h4><p>Confira o site oficial, a loja oficial, o desenvolvedor e avaliações. Não instale por link recebido em grupo.</p></div><div class="card"><h4>Durante a criação</h4><p>Anote a frase de recuperação em papel, sem print, sem nuvem e sem envio por mensagem.</p></div><div class="card"><h4>Antes de usar</h4><p>Entenda ativo, rede, endereço, taxa e confirmação. Faça teste pequeno quando necessário.</p></div></div>
+<h3>Procedimento didático</h3>
+<ol class="numbered-tasks"><li>Instalar a carteira por canal oficial.</li><li>Criar nova carteira ou importar apenas se já souber o que está fazendo.</li><li>Anotar a frase de recuperação offline.</li><li>Criar senha local forte.</li><li>Conferir a rede selecionada.</li><li>Localizar o endereço público.</li><li>Aprender onde aparece o histórico de transações.</li><li>Realizar apenas teste simbólico em ambiente seguro.</li></ol>
+<div class="danger"><strong>Não faça:</strong> não digite sua frase em site desconhecido, não envie para suporte, não salve em foto, não cole em bloco de notas, não mande por e-mail e não compartilhe em aplicativo de mensagem.</div>
+<div class="success"><strong>Frase de segurança:</strong> confira três vezes, envie uma vez.</div>
+<div class="answer-box"><strong>Explique o que pode acontecer se uma pessoa perder a frase de recuperação da carteira:</strong><div class="answer-lines"></div></div>
+</section>
+<section class="page" id="unidade9">
+<span class="study-badge">Unidade 9</span>
+<h2>Segurança digital e golpes comuns</h2>
+<p class="lead">A criptoeconomia atrai golpistas porque mistura dinheiro, tecnologia, promessa de lucro, irreversibilidade de transações e usuários iniciantes. Segurança digital é parte obrigatória do estudo.</p>
+<div class="grid two"><div class="card"><h3>Golpes frequentes</h3><ul><li><strong>Phishing:</strong> página falsa imitando exchange ou carteira.</li><li><strong>Falso suporte:</strong> criminoso pede senha, código ou frase de recuperação.</li><li><strong>Lucro garantido:</strong> promessa de rendimento fixo e alto.</li><li><strong>Grupo de sinais:</strong> pressão para comprar ativos sem análise.</li><li><strong>Pirâmide financeira:</strong> ganho depende da entrada de novas pessoas.</li><li><strong>Romance scam:</strong> relação emocional usada para induzir investimento.</li><li><strong>Airdrop falso:</strong> promessa de token grátis para roubar autorização.</li></ul></div><div class="card"><h3>Defesas básicas</h3><ul><li>Senha única para cada plataforma.</li><li>Gerenciador de senhas confiável.</li><li>Autenticação em duas etapas.</li><li>E-mail principal protegido.</li><li>Notificações de login e saque.</li><li>Aplicativos e sistema atualizados.</li><li>Evitar Wi-Fi público em operações financeiras.</li><li>Nunca compartilhar frase de recuperação.</li></ul></div></div>
+<div class="grid four"><div class="card soft"><div class="icon red">1</div><h4>Promessa</h4><p>“Ganhe muito sem risco.”</p></div><div class="card soft"><div class="icon orange">2</div><h4>Pressão</h4><p>“Só hoje, últimas vagas.”</p></div><div class="card soft"><div class="icon">3</div><h4>Isolamento</h4><p>“Não conte a ninguém.”</p></div><div class="card soft"><div class="icon green">4</div><h4>Perda</h4><p>Após o envio, o golpista some.</p></div></div>
+<table><thead><tr><th>Sinal de alerta</th><th>Por que é perigoso</th><th>Resposta adequada</th></tr></thead><tbody><tr><td>Lucro garantido</td><td>Criptoativos têm risco e volatilidade.</td><td>Desconfie e não transfira.</td></tr><tr><td>Pedido de frase de recuperação</td><td>Quem tem a frase controla a carteira.</td><td>Interrompa o contato.</td></tr><tr><td>Link encurtado</td><td>Pode esconder site falso.</td><td>Acesse pelo endereço oficial.</td></tr><tr><td>Urgência</td><td>Impede reflexão e verificação.</td><td>Pare, pesquise e peça orientação.</td></tr></tbody></table>
+<div class="answer-box"><strong>Estudo de caso:</strong> uma pessoa recebe mensagem prometendo dobrar o valor enviado em Bitcoin. Que sinais de golpe aparecem?<div class="answer-lines"></div></div>
+</section>
+<section class="page" id="unidade10">
+<span class="study-badge">Unidade 10</span>
+<h2>Cripto no cotidiano e Web3</h2>
+<p class="lead">Criptoativos podem aparecer em pagamentos, transferências internacionais, comunidades digitais, jogos, NFTs, DeFi, identidade, contratos inteligentes e tokenização de ativos.</p>
+<div class="study-goals"><h3>Objetivos da unidade</h3><ul><li>Entender aplicações possíveis sem confundir possibilidade com garantia.</li><li>Reconhecer que Web3 exige cuidado com assinaturas digitais.</li><li>Diferenciar uso real, especulação e propaganda.</li></ul></div>
+<div class="grid three"><div class="card"><h4>Transferências internacionais</h4><p>Stablecoins e redes blockchain podem reduzir barreiras, mas exigem atenção a taxas, rede, regras e conversão.</p></div><div class="card"><h4>Pagamentos digitais</h4><p>Alguns serviços aceitam cripto ou fazem conversão automática.</p></div><div class="card"><h4>Tokenização</h4><p>Ativos ou direitos podem ser representados digitalmente em tokens.</p></div><div class="card"><h4>NFTs</h4><p>Podem representar itens digitais, certificados, ingressos ou colecionáveis.</p></div><div class="card"><h4>DeFi</h4><p>Protocolos de finanças descentralizadas oferecem trocas, empréstimos e rendimentos, mas são avançados e arriscados.</p></div><div class="card"><h4>Comunidades Web3</h4><p>Projetos usam carteiras, tokens e governança digital para participação.</p></div></div>
+<div class="alert"><strong>Para iniciantes:</strong> DeFi, alavancagem, futuros, memecoins, robôs de rendimento e promessas de staking devem ser estudados com cautela, sem pressa e sem dinheiro essencial.</div>
+<div class="answer-box"><strong>Pergunta de reflexão:</strong> por que conectar uma carteira a um site desconhecido pode ser perigoso?<div class="answer-lines"></div></div>
+</section>
+<section class="page" id="unidade11">
+<span class="study-badge">Unidade 11</span>
+<h2>Regulação, impostos e organização no Brasil</h2>
+<p class="lead">Criptoativos envolvem aspectos regulatórios, tributários, contábeis e de prevenção a ilícitos. O aluno iniciante não precisa decorar normas, mas deve saber que registros e comprovantes são importantes.</p>
+<div class="grid three"><div class="card"><h3>Banco Central</h3><p>Atua na regulação e supervisão de prestadoras de serviços de ativos virtuais conforme competências legais aplicáveis.</p></div><div class="card"><h3>CVM</h3><p>Trata de valores mobiliários, inclusive quando representados digitalmente em certos tokens ou ofertas.</p></div><div class="card"><h3>Receita Federal</h3><p>Possui obrigações e orientações relacionadas à declaração de criptoativos e operações.</p></div></div>
+<h3>Organização mínima recomendada</h3>
+<table><thead><tr><th>Dado</th><th>Por que registrar</th><th>Exemplo</th></tr></thead><tbody><tr><td>Data</td><td>Ajuda a localizar operação e câmbio do período.</td><td>10/04/2026</td></tr><tr><td>Plataforma</td><td>Identifica onde a operação ocorreu.</td><td>Exchange X</td></tr><tr><td>Ativo</td><td>Mostra qual criptoativo foi usado.</td><td>BTC, ETH, USDC</td></tr><tr><td>Quantidade</td><td>Registra o volume movimentado.</td><td>0,001 BTC</td></tr><tr><td>Valor em reais</td><td>Ajuda em controle financeiro e eventual declaração.</td><td>R$ 350,00</td></tr><tr><td>Taxa</td><td>Mostra custo da operação.</td><td>R$ 2,50</td></tr><tr><td>Comprovante</td><td>Permite verificação posterior.</td><td>Extrato, hash, recibo</td></tr></tbody></table>
+<div class="note"><strong>Postura prudente:</strong> não misture dinheiro de terceiros na sua conta, não “invista para alguém”, não empreste conta e não aceite receber cripto em nome de outra pessoa.</div>
+<div class="answer-box"><strong>Atividade:</strong> monte um modelo simples de registro de operação com cinco campos obrigatórios.<div class="answer-lines"></div></div>
+</section>
+<section class="page" id="laboratorio">
+<span class="study-badge">Laboratório guiado</span>
+<h2>Laboratório prático sem investimento</h2>
+<p class="lead">Esta atividade foi criada para treinar observação e segurança sem exigir compra de criptoativos. O foco é leitura crítica de interface, identificação de riscos e organização de informações.</p>
+<div class="grid two"><div class="card"><h3>Atividade 1: análise de plataforma</h3><ol><li>Escolha uma plataforma conhecida apenas para observar.</li><li>Verifique se o acesso foi feito por canal oficial.</li><li>Localize menus de segurança, taxas, suporte e histórico.</li><li>Anote quais recursos parecem fáceis e quais exigem estudo.</li><li>Não faça depósito nem compra durante esta atividade.</li></ol></div><div class="card"><h3>Atividade 2: análise de golpe</h3><ol><li>Crie uma lista de cinco promessas suspeitas.</li><li>Identifique se há urgência, lucro garantido ou pedido de segredo.</li><li>Marque quais dados sensíveis seriam pedidos.</li><li>Explique como responder de forma segura.</li></ol></div></div>
+<div class="case-box"><h3>Estudo de caso</h3><p>Um aluno recebe mensagem de uma pessoa desconhecida dizendo: “Você foi selecionado para ganhar um bônus em USDT. Acesse o link, conecte sua carteira e informe sua frase de recuperação para liberar o saldo”.</p><p><strong>Tarefa:</strong> identifique pelo menos quatro sinais de golpe e escreva qual atitude segura deveria ser tomada.</p><div class="answer-lines"></div></div>
+<div class="checkpoint"><h3>Checklist de segurança antes de qualquer operação real</h3><ul><li>Eu sei o que é o ativo?</li><li>Eu sei qual rede será usada?</li><li>Eu conferi o endereço?</li><li>Eu conheço a taxa?</li><li>Eu acessei canal oficial?</li><li>Minha conta tem autenticação em duas etapas?</li><li>Eu não estou agindo por pressão?</li><li>Eu posso perder esse valor sem comprometer minha vida financeira?</li></ul></div>
+</section>
+<section class="page" id="exercicios">
+<span class="study-badge">Exercícios finais</span>
+<h2>Exercícios de fixação e autoavaliação</h2>
+<p class="lead">Use estes exercícios para revisar o conteúdo. As perguntas foram elaboradas para verificar compreensão, vocabulário, análise de risco e tomada de decisão.</p>
+<h3>1. Verdadeiro ou falso</h3>
+<ol class="truefalse"><li>(   ) Todo dinheiro digital é criptomoeda.</li><li>(   ) A frase de recuperação de uma carteira pode ser enviada ao suporte oficial.</li><li>(   ) Stablecoin busca estabilidade, mas não elimina todos os riscos.</li><li>(   ) Em muitas blockchains, uma transação enviada não pode ser cancelada facilmente.</li><li>(   ) Blockchain é uma tecnologia de registro, não apenas uma moeda.</li></ol>
+<h3>2. Questões abertas</h3>
+<div class="answer-box"><strong>a) Explique a diferença entre exchange e carteira de autocustódia.</strong><div class="answer-lines"></div></div>
+<div class="answer-box"><strong>b) Cite três sinais de golpe envolvendo criptomoedas.</strong><div class="answer-lines"></div></div>
+<div class="answer-box"><strong>c) Por que conferir a rede é tão importante antes de enviar um criptoativo?</strong><div class="answer-lines"></div></div>
+<h3>3. Autoavaliação</h3>
+<div class="rubric"><div class="head">Competência</div><div class="head">Preciso revisar</div><div class="head">Entendi o básico</div><div class="head">Consigo explicar</div><div>Diferença entre dinheiro digital e criptomoeda</div><div>☐</div><div>☐</div><div>☐</div><div>Conceito de blockchain</div><div>☐</div><div>☐</div><div>☐</div><div>Função de carteiras e chaves</div><div>☐</div><div>☐</div><div>☐</div><div>Riscos de golpes e phishing</div><div>☐</div><div>☐</div><div>☐</div><div>Registro organizado de operações</div><div>☐</div><div>☐</div><div>☐</div></div>
+</section>
+<section class="page" id="glossario">
+<span class="study-badge">Glossário</span>
+<h2>Glossário essencial</h2>
+<p class="lead">Consulte este glossário sempre que aparecer um termo técnico. A familiaridade com o vocabulário reduz erros e melhora a capacidade de identificar golpes.</p>
+<table><thead><tr><th>Termo</th><th>Significado simples</th></tr></thead><tbody><tr><td>Ativo digital</td><td>Valor, registro ou direito representado em ambiente digital.</td></tr><tr><td>Blockchain</td><td>Tecnologia de registro em blocos conectados.</td></tr><tr><td>Carteira</td><td>Aplicativo ou dispositivo que gerencia chaves e endereços.</td></tr><tr><td>Chave privada</td><td>Dado sensível que permite movimentar ativos.</td></tr><tr><td>Endereço público</td><td>Identificador usado para receber ativos.</td></tr><tr><td>Exchange</td><td>Plataforma de compra, venda, conversão e transferência de criptoativos.</td></tr><tr><td>Frase de recuperação</td><td>Sequência de palavras usada para recuperar carteira de autocustódia.</td></tr><tr><td>Gas ou taxa de rede</td><td>Custo cobrado para processar transações em determinadas redes.</td></tr><tr><td>Hash</td><td>Código que representa uma impressão digital de dados.</td></tr><tr><td>KYC</td><td>Processo de verificação de identidade do usuário.</td></tr><tr><td>NFT</td><td>Token único associado a item, certificado ou registro.</td></tr><tr><td>Phishing</td><td>Golpe que usa páginas ou mensagens falsas para roubar dados.</td></tr><tr><td>Stablecoin</td><td>Token que tenta manter paridade com outro ativo, como dólar.</td></tr><tr><td>Token</td><td>Representação digital de valor, acesso, direito ou utilidade.</td></tr><tr><td>Web3</td><td>Conjunto de serviços baseados em carteiras, tokens e contratos inteligentes.</td></tr></tbody></table>
+<div class="answer-box"><strong>Meu glossário pessoal:</strong> registre aqui os termos que ainda precisam de revisão.<div class="answer-lines"></div></div>
+</section>
+<section class="page" id="metodologia">
+<span class="study-badge">Plano de estudo</span>
+<h2>Metodologia de aprendizagem para iniciantes</h2>
+<p class="lead">O estudo de criptoeconomia deve combinar vocabulário, comparação, simulação, segurança e reflexão crítica. O aluno não deve começar pela compra de ativos, mas pela compreensão do ambiente.</p>
+<div class="grid three"><div class="card"><h3>1. Compreender</h3><p>Leia as unidades, marque termos novos e explique os conceitos com suas palavras.</p></div><div class="card"><h3>2. Comparar</h3><p>Compare banco digital, Pix, exchange, carteira e blockchain para evitar confusão.</p></div><div class="card"><h3>3. Simular</h3><p>Observe interfaces, faça mapas, analise riscos e treine sem movimentar dinheiro.</p></div><div class="card"><h3>4. Proteger</h3><p>Aprenda senhas, autenticação, frase de recuperação, links oficiais e sinais de golpe.</p></div><div class="card"><h3>5. Registrar</h3><p>Use planilha ou caderno para data, ativo, valor, plataforma, taxa e comprovante.</p></div><div class="card"><h3>6. Revisar</h3><p>Refaça exercícios, explique para outra pessoa e corrija pontos frágeis.</p></div></div>
+<div class="success"><strong>Meta de aprendizagem:</strong> o aluno está pronto para avançar quando consegue explicar riscos e procedimentos básicos sem depender de promessa, pressa ou opinião de influenciadores.</div>
+</section>
+<section class="page references-page" id="referencias">
+<span class="study-badge">Referências</span>
+<h2>Fontes e referências recomendadas</h2>
+<p class="lead">As referências abaixo servem como base de consulta para aprofundamento. Como regras, normas e plataformas mudam, o aluno deve verificar informações atualizadas em fontes oficiais antes de tomar qualquer decisão prática.</p>
+<ul class="sources">
+<li>Banco Central do Brasil: materiais sobre moedas digitais, Drex, instituições financeiras e regulação.</li>
+<li>Comissão de Valores Mobiliários: orientações sobre valores mobiliários, ofertas públicas e ativos digitais quando aplicável.</li>
+<li>Receita Federal do Brasil: orientações declarativas e fiscais relacionadas a criptoativos.</li>
+<li>Documentação educacional das principais exchanges e carteiras, sempre acessada por canais oficiais.</li>
+<li>Materiais introdutórios sobre blockchain, segurança digital, autenticação em duas etapas, phishing e proteção de contas.</li>
+<li>Relatórios e cartilhas de educação financeira sobre risco, volatilidade, fraude e organização de registros.</li>
+</ul>
+<div class="alert"><strong>Observação final:</strong> esta ficha é material educacional. Ela não substitui orientação financeira, jurídica, contábil ou tributária profissional.</div>
+</section>
+</div>
+</div>
+</section>
+</main>
+<script>
+
+    (function () {
+      const stage = document.getElementById("viewerStage");
+      const book = document.getElementById("bookPages");
+      const pages = Array.from(book.querySelectorAll(".page"));
+      const sidebarLinks = Array.from(document.querySelectorAll("#sidebarNav a"));
+      const topLinks = Array.from(document.querySelectorAll(".topbar .nav a"));
+      const prevBtn = document.getElementById("prevPage");
+      const nextBtn = document.getElementById("nextPage");
+      const status = document.getElementById("viewerStatus");
+      const scalePreference = document.getElementById("scalePreference");
+      const scaleNote = document.getElementById("scaleNote");
+
+      if (!stage || pages.length === 0 || !prevBtn || !nextBtn || !status) {
+        return;
+      }
+
+      function prepareContentWrappers() {
+        pages.forEach((page) => {
+          if (page.querySelector(":scope > .page-content")) {
+            return;
+          }
+
+          const wrapper = document.createElement("div");
+          wrapper.className = "page-content";
+
+          while (page.firstChild) {
+            wrapper.appendChild(page.firstChild);
+          }
+
+          page.appendChild(wrapper);
+        });
+      }
+
+      function isDesktopViewer() {
+        return window.matchMedia("(min-width: 1081px)").matches;
+      }
+
+      let activeIndex = 0;
+
+      function indexFromHash() {
+        const hash = window.location.hash.replace("#", "");
+        if (!hash) {
+          return 0;
+        }
+
+        const found = pages.findIndex((page) => page.id === hash);
+        return found >= 0 ? found : 0;
+      }
+
+      function fitActivePage() {
+        if (!isDesktopViewer()) {
+          stage.classList.remove("is-scaled");
+          stage.classList.remove("mode-reading", "mode-fit");
+          return;
+        }
+
+        const page = pages[activeIndex];
+        const content = page.querySelector(":scope > .page-content");
+        if (!content) {
+          return;
+        }
+
+        const preference = scalePreference ? scalePreference.value : "reading";
+        stage.classList.toggle("mode-reading", preference === "reading");
+        stage.classList.toggle("mode-fit", preference === "fit");
+        content.classList.toggle("tight-mode", preference === "fit");
+
+        if (preference === "reading") {
+          content.style.transform = "none";
+          content.style.width = "auto";
+          stage.classList.remove("is-scaled");
+          if (scaleNote) {
+            scaleNote.textContent = "Modo leitura · rolagem ativa";
+          }
+          return;
+        }
+
+        content.style.transform = "scale(1)";
+        content.style.width = "100%";
+
+        const paddingAllowance = 4;
+        const availableW = page.clientWidth - paddingAllowance;
+        const availableH = page.clientHeight - paddingAllowance;
+        const naturalW = content.scrollWidth;
+        const naturalH = content.scrollHeight;
+
+        if (!naturalW || !naturalH) {
+          return;
+        }
+
+        const ratioW = availableW / naturalW;
+        const ratioH = availableH / naturalH;
+        let scale = Math.min(1, ratioW, ratioH);
+
+        const minScale = 0.56;
+        scale = Math.max(minScale, scale);
+
+        const forcedFit = Math.min(1, ratioW, ratioH);
+        if (scale > forcedFit) {
+          scale = forcedFit;
+        }
+
+        content.style.transform = "scale(" + scale + ")";
+        content.style.width = (100 / scale) + "%";
+        stage.classList.toggle("is-scaled", scale < 0.999);
+
+        if (scaleNote) {
+          const percent = Math.round(scale * 100);
+          scaleNote.textContent = "Modo reduzido · " + percent + "%";
+        }
+      }
+
+      function syncActiveLinks() {
+        const id = pages[activeIndex].id;
+        sidebarLinks.forEach((link) => {
+          link.classList.toggle("active", link.getAttribute("href") === "#" + id);
+        });
+      }
+
+      function updateStatus() {
+        status.textContent = "Capítulo " + (activeIndex + 1) + " de " + pages.length;
+        prevBtn.disabled = activeIndex === 0;
+        nextBtn.disabled = activeIndex === pages.length - 1;
+      }
+
+      function showPage(index, updateHash) {
+        activeIndex = Math.max(0, Math.min(pages.length - 1, index));
+
+        pages.forEach((page, i) => {
+          page.classList.toggle("active", i === activeIndex);
+          page.setAttribute("aria-hidden", i === activeIndex ? "false" : "true");
+        });
+
+        updateStatus();
+        syncActiveLinks();
+        fitActivePage();
+
+        if (updateHash) {
+          history.replaceState(null, "", "#" + pages[activeIndex].id);
+        }
+      }
+
+      function handleLinkClick(event) {
+        const href = event.currentTarget.getAttribute("href") || "";
+        if (!href.startsWith("#")) {
+          return;
+        }
+
+        const id = href.slice(1);
+        const idx = pages.findIndex((page) => page.id === id);
+
+        if (idx < 0) {
+          return;
+        }
+
+        if (isDesktopViewer()) {
+          event.preventDefault();
+          showPage(idx, true);
+        }
+      }
+
+      sidebarLinks.forEach((link) => link.addEventListener("click", handleLinkClick));
+      topLinks.forEach((link) => link.addEventListener("click", handleLinkClick));
+
+      prevBtn.addEventListener("click", () => showPage(activeIndex - 1, true));
+      nextBtn.addEventListener("click", () => showPage(activeIndex + 1, true));
+
+      if (scalePreference) {
+        scalePreference.addEventListener("change", () => {
+          showPage(activeIndex, false);
+        });
+      }
+
+      document.addEventListener("keydown", (event) => {
+        if (!isDesktopViewer()) {
+          return;
+        }
+
+        if (event.key === "ArrowRight") {
+          showPage(activeIndex + 1, true);
+        }
+
+        if (event.key === "ArrowLeft") {
+          showPage(activeIndex - 1, true);
+        }
+      });
+
+      window.addEventListener("resize", () => {
+        if (!isDesktopViewer()) {
+          stage.classList.remove("is-scaled");
+          stage.classList.remove("mode-reading", "mode-fit");
+
+          pages.forEach((page) => {
+            const content = page.querySelector(":scope > .page-content");
+            if (content) {
+              content.style.transform = "none";
+              content.style.width = "auto";
+              content.classList.remove("tight-mode");
+            }
+
+            page.classList.add("active");
+            page.setAttribute("aria-hidden", "false");
+          });
+
+          return;
+        }
+
+        showPage(activeIndex, false);
+      });
+
+      prepareContentWrappers();
+
+      const initial = indexFromHash();
+      if (isDesktopViewer()) {
+        showPage(initial, false);
+      } else {
+        activeIndex = initial;
+        updateStatus();
+        syncActiveLinks();
+      }
+    })();
+
+  </script>
+</body>
+</html>
